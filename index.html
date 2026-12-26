@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohabbat Ali | Developer & Security Enthusiast</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#00ff9c;--c:#00d4ff;--bg:#05070a;--panel:#0a0f14;--dim:#6b8a7a;--text:#c9f7e0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Courier New",Courier,monospace;overflow-x:hidden;line-height:1.6}
+::selection{background:var(--g);color:#000}
+a{color:var(--c);text-decoration:none}
+a:hover{color:var(--g)}
+
+/* Background effects */
+#matrix{position:fixed;inset:0;z-index:-2;opacity:.22}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0px,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px)}
+
+/* Boot screen */
+#boot{position:fixed;inset:0;background:#000;z-index:1000;padding:30px 6%;overflow:hidden;transition:opacity .9s,visibility .9s}
+#boot.done{opacity:0;visibility:hidden}
+#boot pre{color:var(--g);font-size:clamp(12px,2.2vw,15px);white-space:pre-wrap;word-break:break-word}
+#boot .ok{color:var(--c)}
+#boot .skip{position:absolute;bottom:20px;right:6%;color:var(--dim);font-size:12px;cursor:pointer}
+.cursor{display:inline-block;width:9px;height:1em;background:var(--g);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Navigation */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(5,7,10,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,255,156,.15);z-index:50}
+nav .logo{color:var(--g);font-weight:bold;font-size:18px;letter-spacing:1px;text-shadow:0 0 8px var(--g)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{color:var(--text);font-size:14px;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--g);transition:width .3s}
+nav a:hover::after{width:100%}
+nav a:hover{color:var(--g)}
+
+/* Sections */
+section{min-height:100vh;padding:120px 8% 70px;display:flex;flex-direction:column;justify-content:center}
+.label{color:var(--dim);font-size:14px;margin-bottom:8px}
+h2{color:var(--g);font-size:clamp(24px,4vw,34px);margin-bottom:28px;text-shadow:0 0 12px rgba(0,255,156,.35)}
+h2::before{content:"// "; color:var(--dim)}
+
+/* Hero */
+.hero h1{font-size:clamp(34px,7vw,72px);color:#fff;line-height:1.1;position:relative;display:inline-block}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+.glitch::before{color:var(--c);animation:g1 2.5s infinite linear alternate-reverse;clip-path:inset(0 0 60% 0)}
+.glitch::after{color:#ff2e63;animation:g2 2.5s infinite linear alternate-reverse;clip-path:inset(60% 0 0 0)}
+@keyframes g1{0%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,0)}100%{transform:translate(0)}}
+@keyframes g2{0%{transform:translate(0)}30%{transform:translate(3px,-2px)}60%{transform:translate(-3px,2px)}100%{transform:translate(0)}}
+.name-accent{color:var(--g);text-shadow:0 0 14px rgba(0,255,156,.5)}
+.typed{font-size:clamp(18px,3vw,26px);margin:20px 0 30px;color:var(--c);min-height:36px}
+.btn{display:inline-block;padding:12px 26px;border:1px solid var(--g);color:var(--g);margin:10px 12px 0 0;border-radius:3px;transition:.3s;position:relative;overflow:hidden}
+.btn:hover{background:var(--g);color:#000;box-shadow:0 0 22px var(--g)}
+.btn.fill{background:var(--g);color:#000}
+.btn.fill:hover{background:transparent;color:var(--g)}
+.fade-in{opacity:0;transform:translateY(20px);animation:fadeUp .9s forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* Panels */
+.panel{background:var(--panel);border:1px solid rgba(0,255,156,.2);border-radius:6px;padding:26px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,255,156,.08),transparent);transition:left .8s}
+.panel:hover::before{left:120%}
+.titlebar{display:flex;gap:7px;margin-bottom:16px}
+.titlebar i{width:11px;height:11px;border-radius:50%;display:block}
+.titlebar i:nth-child(1){background:#ff5f56}
+.titlebar i:nth-child(2){background:#ffbd2e}
+.titlebar i:nth-child(3){background:#27c93f}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
+.about-art{color:var(--g);font-size:13px;line-height:1.35;white-space:pre;overflow-x:auto}
+.about-info p{margin-bottom:10px;font-size:15px}
+.about-info span{color:var(--c)}
+
+/* Skills */
+.skill{margin-bottom:22px;max-width:640px}
+.skill-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.bar{height:10px;background:#0f1a14;border:1px solid rgba(0,255,156,.2);border-radius:2px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 10px var(--g);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+
+/* Projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s,border-color .3s,box-shadow .3s}
+.card.show{opacity:1;transform:none}
+.card:hover{border-color:var(--g);box-shadow:0 0 26px rgba(0,255,156,.22);transform:translateY(-6px)}
+.card h3{color:#fff;font-size:18px;margin-bottom:10px}
+.card .tag{display:inline-block;font-size:12px;color:var(--bg);background:var(--g);padding:2px 8px;border-radius:2px;margin-bottom:12px}
+.card p{font-size:14px;color:var(--text)}
+
+/* Contact */
+.contact-list{font-size:17px;line-height:2.4}
+.contact-list .k{color:var(--dim);display:inline-block;width:130px}
+.prompt{color:var(--g)}
+.contact-list a{border-bottom:1px dashed rgba(0,212,255,.4)}
+
+footer{text-align:center;padding:26px;border-top:1px solid rgba(0,255,156,.12);font-size:13px;color:var(--dim)}
+
+@media(max-width:800px){
+  nav ul{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .about-art{font-size:11px}
+  section{padding:100px 6% 60px}
+  .contact-list .k{width:100px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+
+<!-- Boot screen -->
+<div id="boot">
+  <pre id="bootText"></pre>
+  <span class="skip" id="skipBtn">[ click to skip ]</span>
+</div>
+
+<nav>
+  <div class="logo">&gt; MA_</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <p class="label fade-in" style="animation-delay:.2s">root@kali:~# whoami</p>
+  <h1 class="fade-in" style="animation-delay:.4s">
+    Hi, I'm <span class="name-accent glitch" data-text="Mohabbat Ali">Mohabbat Ali</span>
+  </h1>
+  <div class="typed" id="typed"></div>
+  <p class="fade-in" style="animation-delay:.8s;max-width:640px;color:var(--dim)">
+    Web development, cyber security and professional coding solutions.
+  </p>
+  <div class="fade-in" style="animation-delay:1s;margin-top:20px">
+    <a class="btn fill" href="#contact">Contact Me</a>
+    <a class="btn" href="#projects">View Projects</a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="panel">
+    <div class="titlebar"><i></i><i></i><i></i></div>
+    <div class="about-grid">
+      <pre class="about-art">
+   .-----------.
+  /  _     _    \
+ |  (o)   (o)   |    user@mohabbatsave
+ |      ___      |    ----------------
+ |     /   \     |    OS: Kali Linux
+  \   |_____|   /     Role: Developer
+   '-----------'      Focus: Web & Security
+      /     \
+     /_______\
+            </pre>
+      <div class="about-info">
+        <p><span>Name:</span> Mohabbat Ali</p>
+        <p><span>Role:</span> Web Developer and Security Enthusiast</p>
+        <p><span>Location:</span> Bangladesh</p>
+        <p><span>Status:</span> Available for freelance projects</p>
+        <p style="margin-top:14px;color:var(--dim)">
+          I build fast, secure and modern web applications. I enjoy writing clean code,
+          analyzing systems and finding weak points so they can be fixed before anyone else finds them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div id="skillList">
+    <div class="skill"><div class="skill-head"><span>HTML / CSS / JavaScript</span><b>90%</b></div><div class="bar"><div data-w="90"></div></div></div>
+    <div class="skill"><div class="skill-head"><span>Python</span><b>85%</b></div><div class="bar"><div data-w="85"></div></div></div>
+    <div class="skill"><div class="skill-head"><span>Linux & Bash (Kali Linux)</span><b>80%</b></div><div class="bar"><div data-w="80"></div></div></div>
+    <div class="skill"><div class="skill-head"><span>Cyber Security / Ethical Hacking</span><b>75%</b></div><div class="bar"><div data-w="75"></div></div></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card panel">
+      <span class="tag">Python</span>
+      <h3>Security Scanner</h3>
+      <p>A tool written in Python that helps find common weaknesses in websites.</p>
+    </div>
+    <div class="card panel">
+      <span class="tag">Web</span>
+      <h3>Responsive Websites</h3>
+      <p>Fast, mobile-friendly websites built for businesses and personal brands.</p>
+    </div>
+    <div class="card panel">
+      <span class="tag">Automation</span>
+      <h3>Automation Tools</h3>
+      <p>Bash and Python scripts that automate repetitive tasks and save time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="panel">
+    <div class="titlebar"><i></i><i></i><i></i></div>
+    <div class="contact-list">
+      <p><span class="prompt">$</span> <span class="k">Phone:</span> <a href="tel:+8801957207663">+880 1957207663</a></p>
+      <p><span class="prompt">$</span> <span class="k">WhatsApp:</span> <a href="https://wa.me/8801957207663" target="_blank" rel="noopener">Open chat</a></p>
+      <p><span class="prompt">$</span> <span class="k">Email:</span> <a href="mailto:mohabbatsave@gmail.com">mohabbatsave@gmail.com</a></p>
+      <p><span class="prompt">$</span> <span class="k">Website:</span> <a href="https://mohabbatsave.fun">mohabbatsave.fun</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Mohabbat Ali | mohabbatsave.fun | All systems secure</footer>
+
+<script>
+// Boot sequence
+const bootLines = [
+  "Initializing system...",
+  "Loading kernel modules........ [OK]",
+  "Mounting portfolio filesystem.. [OK]",
+  "Connecting to mohabbatsave.fun.. [OK]",
+  "Verifying identity............ [OK]",
+  "Access granted. Welcome, visitor."
+];
+const bootEl = document.getElementById('bootText');
+const bootScreen = document.getElementById('boot');
+let bootDone = false;
+
+function finishBoot(){
+  if(bootDone) return;
+  bootDone = true;
+  bootScreen.classList.add('done');
+}
+document.getElementById('skipBtn').addEventListener('click', finishBoot);
+bootScreen.addEventListener('click', finishBoot);
+
+(async function runBoot(){
+  for(const line of bootLines){
+    if(bootDone) return;
+    for(let i=0;i<=line.length;i++){
+      if(bootDone) return;
+      bootEl.textContent = bootEl.textContent.replace(/\u2588$/,'') + '';
+      bootEl.innerHTML = prevText() + line.slice(0,i) + '<span class="cursor"></span>';
+      await wait(18);
+    }
+    bootEl.innerHTML = prevText() + line + '\n';
+    await wait(200);
+  }
+  await wait(700);
+  finishBoot();
+})();
+
+let accumulated = '';
+function prevText(){ return accumulated; }
+// Keep accumulated text in sync with completed lines
+const originalRun = null;
+(function syncAccumulate(){
+  const timer = setInterval(()=>{
+    if(bootDone){ clearInterval(timer); return; }
+    const txt = bootEl.innerHTML.replace(/<span class="cursor"><\/span>$/,'');
+    if(txt.endsWith('\n')) accumulated = txt;
+  }, 10);
+})();
+
+function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+// Typing effect
+const roles = ["Web Developer", "Python Coder", "Ethical Hacker", "Problem Solver"];
+const typedEl = document.getElementById('typed');
+let roleIndex = 0, charIndex = 0, deleting = false;
+function typeLoop(){
+  const word = roles[roleIndex];
+  if(!deleting){
+    typedEl.textContent = word.slice(0, ++charIndex);
+    if(charIndex === word.length){ deleting = true; return setTimeout(typeLoop, 1500); }
+  } else {
+    typedEl.textContent = word.slice(0, --charIndex);
+    if(charIndex === 0){ deleting = false; roleIndex = (roleIndex+1) % roles.length; return setTimeout(typeLoop, 400); }
+  }
+  setTimeout(typeLoop, deleting ? 55 : 110);
+}
+setTimeout(typeLoop, 3000);
+
+// Matrix rain
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+const glyphs = "01<>/{}[]#$%&*+=";
+let cols, drops;
+function resizeCanvas(){
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  cols = Math.floor(canvas.width / 16);
+  drops = Array(cols).fill(1);
+}
+resizeCanvas();
+addEventListener('resize', resizeCanvas);
+setInterval(()=>{
+  ctx.fillStyle = 'rgba(5,7,10,0.1)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#00ff9c';
+  ctx.font = '14px monospace';
+  for(let i=0;i<drops.length;i++){
+    const ch = glyphs[Math.floor(Math.random()*glyphs.length)];
+    ctx.fillText(ch, i*16, drops[i]*16);
+    if(drops[i]*16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  }
+}, 50);
+
+// Scroll reveal for cards and skill bars
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    const el = entry.target;
+    el.classList.add('show');
+    el.querySelectorAll('[data-w]').forEach(bar=>{
+      bar.style.width = bar.dataset.w + '%';
+    });
+    observer.unobserve(el);
+  });
+},{threshold:0.2});
+document.querySelectorAll('.card, #skillList').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
