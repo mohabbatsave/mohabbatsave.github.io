@@ -251,7 +251,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('section h2,section .card').forEach(el=>{el.classList.add('r');io.observe(el.tagName==='H2'?el:el)});
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 tick();setInterval(tick,1000);
-const API_KEY = "AQ.Ab8RN6JeQRD_bw5ZIP5vCK7-CEKLXieQGZwAwVAzFDXLsdPtlA";
+const API_KEY = "AQ.Ab8RN6J9S_SoVhcvWBeHxKj-RksbUDlIHGXsycAR-eDxMIyMyQ";
 const aiBox = $('ai-box'), aiMsgs = $('ai-msgs'), aiIn = $('ai-in'), aiSend = $('ai-send');
 const aiHistory = [];
 const SYSTEM_PROMPT = "You are MA AI, a professional, helpful Cyber Security AI Assistant for Md Mohabbat Ali's portfolio website in Bangladesh. Reply clearly in the same language the user asks (Bengali or English). Focus strictly on cyber security, ethical hacking, network defense, Linux, OSINT, scam/phishing protection, and learning labs (like TryHackMe/Hack The Box). Never provide instructions for illegal hacking or attacking unauthorized targets. Keep answers concise and well-structured.";
