@@ -2,302 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohabbat Ali | Developer & Security Specialist</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MA OS | Md Mohabbat Ali</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--g:#00ff9c;--c:#00d4ff;--bg:#03060a;--panel:#0a1119;--dim:#6b8a7a;--text:#cdeedd;--red:#ff2e63}
+body{background:#0b0616;color:#eee8ff;font:15px/1.65 ui-monospace,Menlo,Consolas,monospace;min-height:100vh;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:-1;opacity:.3}
+.screen{max-width:520px;margin:auto;padding:16px}
+.bar{display:flex;justify-content:space-between;color:#3ef0ff;font-size:13px}
+header{text-align:center;margin:26px 0}
+.mono{width:130px;filter:drop-shadow(0 0 16px #8b5cff)}
+h1{font:900 34px/1.2 system-ui,sans-serif;background:linear-gradient(90deg,#3ef0ff,#8b5cff,#ff5ca8,#3ef0ff) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300%}}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.apps button{background:none;border:0;color:inherit;font:inherit;font-size:12px;cursor:pointer;animation:pop .5s both}
+.apps b{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 6px;border-radius:24px;font-size:24px;color:#fff;background:linear-gradient(145deg,#8b5cff,#271052);border:1px solid #3ef0ff66;box-shadow:0 8px 24px #8b5cff55}
+.apps button:active b{transform:scale(.88)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+#win{position:fixed;inset:0;z-index:5;background:#0b0616f7;overflow:auto;transform:translateY(105%);visibility:hidden;transition:.4s}
+#win.on{transform:none;visibility:visible}
+#win h2{font:800 28px system-ui,sans-serif;margin:14px 0;color:#3ef0ff}
+.card{border:1px solid #8b5cff66;background:#170d2c;border-radius:14px;padding:14px;margin-top:10px}
+.card b{color:#3ef0ff}
+input,textarea,.btn{width:100%;font:inherit;color:#fff;background:#12092a;border:1px solid #8b5cff;border-radius:12px;padding:12px;margin-top:10px;text-align:left}
+.btn{display:block;text-decoration:none;text-align:center;cursor:pointer;background:#4a22a8}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+#intro{position:fixed;inset:0;z-index:10;background:#05020c;transition:opacity .6s}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Courier New",Courier,monospace;overflow-x:hidden;line-height:1.7}
-a{color:var(--c);text-decoration:none;transition:.3s}
-a:hover{color:var(--g)}
-::selection{background:var(--g);color:#000}
-
-/* ---------- Background ---------- */
-#matrix{position:fixed;inset:0;z-index:-2;opacity:.18}
-.scanlines{position:fixed;inset:0;pointer-events:none;z-index:90;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
-
-/* ---------- Intro loader ---------- */
-#intro{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;transition:opacity .8s,visibility .8s;cursor:pointer}
-#intro.hide{opacity:0;visibility:hidden}
-.logo-svg{width:130px;height:130px;filter:drop-shadow(0 0 12px var(--g))}
-.hex{fill:none;stroke:var(--g);stroke-width:2.5;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease forwards}
-.lt{fill:var(--g);font-family:"Courier New",monospace;font-size:34px;font-weight:bold;opacity:0;animation:fadeIn .6s 1.4s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fadeIn{to{opacity:1}}
-.intro-name{margin-top:26px;color:#fff;letter-spacing:6px;font-size:14px;opacity:0;animation:fadeIn .6s 1.8s forwards}
-.bar-load{margin-top:18px;width:220px;height:3px;background:#0f2a1f;overflow:hidden;border-radius:2px}
-.bar-load i{display:block;height:100%;width:0;background:var(--g);box-shadow:0 0 10px var(--g);animation:load 2s .3s ease forwards}
-@keyframes load{to{width:100%}}
-.intro-status{margin-top:14px;font-size:12px;color:var(--dim);min-height:18px}
-.intro-hint{position:absolute;bottom:24px;font-size:11px;color:#355}
-
-/* ---------- Navigation ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
-  padding:12px 6%;background:rgba(3,6,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,255,156,.12)}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:bold;letter-spacing:2px}
-.brand svg{width:34px;height:34px}
-.brand svg polygon{fill:none;stroke:var(--g);stroke-width:4}
-.brand svg text{fill:var(--g);font-size:36px;font-weight:bold;font-family:"Courier New",monospace}
-nav ul{display:flex;gap:24px;list-style:none}
-nav ul a{color:var(--text);font-size:13px;letter-spacing:1px;text-transform:uppercase}
-nav ul a:hover{color:var(--g);text-shadow:0 0 8px var(--g)}
-
-/* ---------- Sections ---------- */
-section{min-height:100vh;padding:120px 8% 80px;display:flex;flex-direction:column;justify-content:center}
-.kicker{color:var(--dim);font-size:13px;letter-spacing:2px;margin-bottom:12px}
-h2{color:#fff;font-size:clamp(26px,4vw,38px);margin-bottom:30px;letter-spacing:1px}
-h2 span{color:var(--g)}
-
-/* ---------- Hero ---------- */
-.hero-name{font-size:clamp(40px,8vw,88px);color:#fff;line-height:1.05;font-weight:bold;position:relative;display:inline-block}
-.glitch{position:relative;display:inline-block;color:var(--g);text-shadow:0 0 18px rgba(0,255,156,.45)}
-.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
-.glitch::before{color:var(--c);animation:g1 3s infinite linear alternate-reverse;clip-path:inset(0 0 55% 0)}
-.glitch::after{color:var(--red);animation:g2 3s infinite linear alternate-reverse;clip-path:inset(55% 0 0 0)}
-@keyframes g1{0%,100%{transform:translate(0)}20%{transform:translate(-4px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,0)}}
-@keyframes g2{0%,100%{transform:translate(0)}30%{transform:translate(4px,-2px)}60%{transform:translate(-3px,2px)}}
-.typed{font-size:clamp(18px,3vw,28px);color:var(--c);margin:22px 0 14px;min-height:40px}
-.typed::after{content:"_";color:var(--g);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero p.desc{max-width:620px;color:var(--dim);font-size:16px}
-.btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-block;padding:14px 30px;border:1px solid var(--g);color:var(--g);border-radius:3px;
-  letter-spacing:1px;font-size:14px;transition:.3s;position:relative;overflow:hidden;cursor:pointer}
-.btn:hover{background:var(--g);color:#000;box-shadow:0 0 24px var(--g)}
-.btn.fill{background:var(--g);color:#000}
-.btn.fill:hover{background:transparent;color:var(--g)}
-.fade{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
-.fade.show{opacity:1;transform:none}
-
-/* ---------- Panels & cards ---------- */
-.panel{background:var(--panel);border:1px solid rgba(0,255,156,.18);border-radius:8px;padding:28px;position:relative;overflow:hidden;transition:.35s}
-.panel:hover{border-color:var(--g);box-shadow:0 0 28px rgba(0,255,156,.18);transform:translateY(-6px)}
-.dots{display:flex;gap:7px;margin-bottom:18px}
-.dots i{width:11px;height:11px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#ff5f56}
-.dots i:nth-child(2){background:#ffbd2e}
-.dots i:nth-child(3){background:#27c93f}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-.about-grid p{margin-bottom:14px;color:var(--text)}
-.about-grid .hl{color:var(--g)}
-.code-block{font-size:14px;color:var(--dim);white-space:pre;overflow-x:auto;line-height:1.6}
-.code-block b{color:var(--c);font-weight:normal}
-.code-block em{color:var(--g);font-style:normal}
-
-.skill{margin-bottom:24px;max-width:680px}
-.skill-head{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}
-.skill-head b{color:var(--g)}
-.bar{height:10px;background:#0a1a13;border:1px solid rgba(0,255,156,.2);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 10px var(--g);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.grid .panel h3{color:#fff;font-size:19px;margin-bottom:10px}
-.grid .panel .ico{font-size:30px;margin-bottom:14px;color:var(--g);text-shadow:0 0 12px var(--g)}
-.grid .panel p{font-size:14px;color:var(--text)}
-.tag{display:inline-block;font-size:11px;color:#000;background:var(--g);padding:2px 9px;border-radius:2px;margin-bottom:14px;letter-spacing:1px}
-
-.contact-box{text-align:left}
-.contact-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  padding:16px 0;border-bottom:1px dashed rgba(0,255,156,.15)}
-.contact-line:last-child{border-bottom:none}
-.contact-line .k{color:var(--dim);min-width:110px}
-.contact-line .v{color:#fff;font-size:17px}
-.contact-line a.v:hover{color:var(--g)}
-
-footer{text-align:center;padding:28px;border-top:1px solid rgba(0,255,156,.12);font-size:13px;color:var(--dim)}
-
-@media(max-width:800px){
-  nav ul{display:none}
-  .about-grid{grid-template-columns:1fr}
-  section{padding:100px 6% 60px}
-  .code-block{font-size:12px}
-}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+nav a{color:#eee8ff;text-decoration:none;border:1px solid #8b5cff88;border-radius:30px;padding:6px 12px;font-size:13px}
+section{margin-top:44px;scroll-margin-top:12px}
+h2{font:800 26px system-ui,sans-serif;color:#3ef0ff;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<canvas id="rain"></canvas>
 
-<canvas id="matrix"></canvas>
-<div class="scanlines"></div>
+<canvas id="intro" aria-hidden="true"></canvas>
 
-<!-- Intro -->
-<div id="intro" title="Click to skip">
-  <svg class="logo-svg" viewBox="0 0 100 100">
-    <polygon class="hex" points="50,4 93,27 93,73 50,96 7,73 7,27"/>
-    <text class="lt" x="50" y="62" text-anchor="middle">MA</text>
-  </svg>
-  <div class="intro-name">MOHABBAT ALI</div>
-  <div class="bar-load"><i></i></div>
-  <div class="intro-status" id="introStatus">Initializing...</div>
-  <div class="intro-hint">click to skip</div>
-</div>
-
-<nav>
-  <a class="brand" href="#home">
-    <svg viewBox="0 0 100 100"><polygon points="50,4 93,27 93,73 50,96 7,73 7,27"/><text x="50" y="66" text-anchor="middle">MA</text></svg>
-    MOHABBAT
-  </a>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- Hero -->
-<section id="home">
-  <p class="kicker">root@kali:~# whoami</p>
-  <h1 class="hero-name">Hi, I'm <span class="glitch" data-text="Mohabbat Ali">Mohabbat Ali</span></h1>
-  <div class="typed" id="typed"></div>
-  <p class="desc">Web development, cyber security and professional coding solutions for businesses and individuals.</p>
-  <div class="btns">
-    <a class="btn fill" href="#contact">Contact Me</a>
-    <a class="btn" href="#services">View Services</a>
-  </div>
-</section>
-
-<!-- About -->
-<section id="about">
-  <p class="kicker">// 01</p>
-  <h2>About <span>Me</span></h2>
-  <div class="about-grid">
-    <div class="panel fade">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <div class="code-block"><b>const</b> developer = {
-  name: <em>"Mohabbat Ali"</em>,
-  role: <em>"Web Developer & Security Enthusiast"</em>,
-  location: <em>"Bangladesh"</em>,
-  available: <b>true</b>,
-  focus: [<em>"Web"</em>, <em>"Security"</em>, <em>"Automation"</em>]
-};</div>
-    </div>
-    <div class="fade">
-      <p>I build fast, secure and modern web applications. I enjoy writing clean code, analyzing systems and finding weak points so they can be fixed before anyone else finds them.</p>
-      <p><span class="hl">Available for freelance projects.</span> If you need a professional website, a custom tool or a security review, I am ready to help.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Skills -->
-<section id="skills">
-  <p class="kicker">// 02</p>
-  <h2>My <span>Skills</span></h2>
-  <div class="skill fade"><div class="skill-head"><span>HTML / CSS / JavaScript</span><b>90%</b></div><div class="bar"><i data-w="90"></i></div></div>
-  <div class="skill fade"><div class="skill-head"><span>Python</span><b>85%</b></div><div class="bar"><i data-w="85"></i></div></div>
-  <div class="skill fade"><div class="skill-head"><span>Linux & Bash (Kali Linux)</span><b>80%</b></div><div class="bar"><i data-w="80"></i></div></div>
-  <div class="skill fade"><div class="skill-head"><span>Cyber Security / Ethical Hacking</span><b>75%</b></div><div class="bar"><i data-w="75"></i></div></div>
-</section>
-
-<!-- Services -->
-<section id="services">
-  <p class="kicker">// 03</p>
-  <h2>My <span>Services</span></h2>
-  <div class="grid">
-    <div class="panel fade">
-      <div class="ico">&lt;/&gt;</div>
-      <span class="tag">WEB</span>
-      <h3>Website Development</h3>
-      <p>Fast, mobile-friendly and modern websites for businesses, portfolios and personal brands.</p>
-    </div>
-    <div class="panel fade">
-      <div class="ico">[#]</div>
-      <span class="tag">SECURITY</span>
-      <h3>Security Review</h3>
-      <p>Finding common weaknesses in websites and applications so they can be fixed early.</p>
-    </div>
-    <div class="panel fade">
-      <div class="ico">&gt;_</div>
-      <span class="tag">AUTOMATION</span>
-      <h3>Scripts & Tools</h3>
-      <p>Python and Bash scripts that automate repetitive work and save your time.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-  <p class="kicker">// 04</p>
-  <h2>Let's <span>Connect</span></h2>
-  <div class="panel contact-box fade">
-    <div class="dots"><i></i><i></i><i></i></div>
-    <div class="contact-line"><span class="k">Phone</span><a class="v" href="tel:+8801957207663">+880 1957207663</a></div>
-    <div class="contact-line"><span class="k">WhatsApp</span><a class="v" href="https://wa.me/8801957207663" target="_blank" rel="noopener">Start a chat</a></div>
-    <div class="contact-line"><span class="k">Email</span><a class="v" href="mailto:mohabbatsave@gmail.com">mohabbatsave@gmail.com</a></div>
-    <div class="contact-line"><span class="k">Website</span><a class="v" href="https://mohabbatsave.fun">mohabbatsave.fun</a></div>
-  </div>
-</section>
-
-<footer>&copy; 2026 Mohabbat Ali &nbsp;|&nbsp; mohabbatsave.fun &nbsp;|&nbsp; All systems secure</footer>
+<main class="screen">
+  <div class="bar"><span id="clock"></span><span>● SECURE</span></div>
+  <header><div id="brand"></div><h1>Md Mohabbat Ali</h1><p>Cyber security hobbyist, Bangladesh</p></header>
+  <nav id="menu"></nav>
+  <div id="all"></div>
+</main>
 
 <script>
-/* ---------- Intro ---------- */
-const intro = document.getElementById('intro');
-const statusEl = document.getElementById('introStatus');
-const steps = ["Loading modules...", "Checking security...", "Access granted."];
-steps.forEach((s, i) => setTimeout(() => statusEl.textContent = s, 700 + i * 800));
-function closeIntro(){ intro.classList.add('hide'); }
-setTimeout(closeIntro, 3200);
-intro.addEventListener('click', closeIntro);
+const $=id=>document.getElementById(id);
+const logo='<svg class="mono" viewBox="0 0 120 120" aria-label="MA logo"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#3ef0ff"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient></defs><path d="M60 5 108 22V62Q104 99 60 115 16 99 12 62V22Z" fill="#170d2c" stroke="url(#g)" stroke-width="4"/><path d="M27 82V38L45 64 63 38V82M63 82 78 38 94 82M69 66H88" fill="none" stroke="url(#g)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+$('brand').innerHTML=logo;
 
-/* ---------- Typing ---------- */
-const roles = ["Web Developer", "Python Coder", "Ethical Hacker", "Problem Solver"];
-const typedEl = document.getElementById('typed');
-let ri = 0, ci = 0, deleting = false;
-function typeLoop(){
-  const word = roles[ri];
-  if(!deleting){
-    typedEl.textContent = word.slice(0, ++ci);
-    if(ci === word.length){ deleting = true; return setTimeout(typeLoop, 1500); }
-    setTimeout(typeLoop, 110);
-  } else {
-    typedEl.textContent = word.slice(0, --ci);
-    if(ci === 0){ deleting = false; ri = (ri + 1) % roles.length; return setTimeout(typeLoop, 400); }
-    setTimeout(typeLoop, 55);
-  }
+const cards=a=>a.map(([t,d])=>`<div class="card"><b>${t}</b><br>${d}</div>`).join('');
+const apps=[
+['About','👤',cards([['Md Mohabbat Ali','I enjoy exploring cyber security as a hobby and I am still learning.'],['My rule','Practise only on my own devices, training labs, or with written permission.']])],
+['Arsenal','🧰','<p>Tools I am curious about.</p>'+cards([['Nmap','Network scanning'],['theHarvester','Public emails and subdomains'],['Maltego','OSINT mapping'],['OWASP ZAP','Web vulnerability checks'],['Burp Suite','Web testing'],['Searchsploit','Exploit database search'],['Wireshark','Packet analysis'],['Autopsy','Digital forensics'],['Nikto','Web server checks'],['Ghidra','Studying how programs work'],['CyberChef','Encoding and decoding data'],['Snort','Detecting suspicious network traffic'],['Wazuh','Security monitoring']])],
+['Academy','🎓',cards([['Step 1','Learn how computers, IP addresses, DNS and HTTP work.'],['Step 2','Learn basic Linux: pwd, ls, cd, cat, man.'],['Step 3','Learn a little Python.'],['Step 4','Practise on TryHackMe, Hack The Box or OWASP Juice Shop.'],['Phishing','A fake page or message that tries to steal your login.'],['Ransomware','Locks files and demands money. Keep backups.'],['Encryption','Makes data unreadable without a key.']])],
+['Password','🔑','<p>Type a sample, not your real password.</p><input id="pw" autocomplete="off"><pre id="pwr"></pre><button class="btn" id="gen">Make a strong password</button><pre id="genr"></pre>'],
+['Scam scan','🛡️','<textarea id="sms" rows="5" placeholder="Paste a suspicious message"></textarea><button class="btn" id="scan">Scan</button><pre id="res"></pre>'],
+['Decoder','🧬','<textarea id="txt" rows="4" placeholder="English text or Base64"></textarea><button class="btn" id="enc">Encode</button><button class="btn" id="dec">Decode</button><pre id="code"></pre>'],
+['Rescue','🚨',cards([['Facebook hacked','Open facebook.com/hacked and follow the steps.'],['Email hacked','Use official recovery, change the password and sign out other devices.'],['Mobile banking','Call the official helpline and ask to block the account.'],['Blackmail','Do not pay. Keep screenshots and go to the police. In danger call 999.']])],
+['Contact','📡','<a class="btn" href="tel:+8801957207663">Call 01957207663</a><a class="btn" href="https://wa.me/8801957207663">WhatsApp</a><a class="btn" href="mailto:mohabbatsave@gmail.com">mohabbatsave@gmail.com</a><a class="btn" href="https://www.facebook.com/mohabbataliy">Facebook</a>']
+];
+
+function wire(){
+  if($('pw'))$('pw').oninput=e=>{const v=e.target.value,s=[v.length>=12,/[a-z]/.test(v)&&/[A-Z]/.test(v),/\d/.test(v),/[^A-Za-z0-9]/.test(v)].filter(Boolean).length;
+    $('pwr').textContent=!v?'':/password|123456|qwerty/i.test(v)||s<3?'Weak':s<4?'Fair':'Strong. Do not reuse it.'};
+  if($('gen'))$('gen').onclick=()=>{const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%';$('genr').textContent=[...crypto.getRandomValues(new Uint32Array(18))].map(n=>c[n%c.length]).join('')};
+  if($('scan'))$('scan').onclick=()=>{const v=$('sms').value;if(!v.trim()){$('res').textContent='Paste a message first.';return}
+    const f=[[/otp|pin|password|code/i,'asks for a secret'],[/won|prize|lottery|gift|bonus/i,'promises a reward'],[/urgent|blocked|suspend|expire/i,'creates fear'],[/https?:|www\.|bit\.ly/i,'has a link'],[/money|fee|bkash|nagad|payment/i,'talks about money']].filter(x=>x[0].test(v)).map(x=>'• '+x[1]);
+    $('res').textContent=f.length?'Warning signs:\n'+f.join('\n'):'No common signs found. It may still be unsafe. This reads English best.'};
+  if($('enc'))$('enc').onclick=()=>{try{$('code').textContent=btoa($('txt').value)}catch{$('code').textContent='Use English characters only.'}};
+  if($('dec'))$('dec').onclick=()=>{try{$('code').textContent=atob($('txt').value.trim())}catch{$('code').textContent='This is not valid Base64.'}};
 }
-setTimeout(typeLoop, 3000);
+apps.forEach(([name,icon,html],i)=>{
+  $('menu').insertAdjacentHTML('beforeend',`<a href="#s${i}">${icon} ${name}</a>`);
+  $('all').insertAdjacentHTML('beforeend',`<section id="s${i}"><h2>${icon} ${name}</h2>${html}</section>`);
+});
+wire();
 
-/* ---------- Matrix rain ---------- */
-const canvas = document.getElementById('matrix');
-const ctx = canvas.getContext('2d');
-const glyphs = "01<>/{}[]#$%&*+=ABCDEF";
-let cols, drops;
-function resize(){
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-  cols = Math.floor(canvas.width / 16);
-  drops = Array(cols).fill(1);
-}
-resize();
-addEventListener('resize', resize);
-setInterval(() => {
-  ctx.fillStyle = 'rgba(3,6,10,0.1)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#00ff9c';
-  ctx.font = '14px monospace';
-  for(let i = 0; i < drops.length; i++){
-    const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-    ctx.fillText(ch, i * 16, drops[i] * 16);
-    if(drops[i] * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-    drops[i]++;
-  }
-}, 50);
+// Intro: particles build the logo, then burst
+(function(){
+  const c=$('intro'),g=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,k=Math.min(W,H)/150;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){c.remove();return}
+  const off=document.createElement('canvas');off.width=off.height=120;const o=off.getContext('2d');
+  o.lineWidth=5;o.strokeStyle='#fff';
+  o.stroke(new Path2D('M60 5 108 22V62Q104 99 60 115 16 99 12 62V22Z'));
+  o.stroke(new Path2D('M27 82V38L45 64 63 38V82M63 82 78 38 94 82M69 66H88'));
+  const px=o.getImageData(0,0,120,120).data,dots=[];
+  for(let y=0;y<120;y+=2)for(let x=0;x<120;x+=2)if(px[(y*120+x)*4+3]>128)
+    dots.push({x:Math.random()*W,y:Math.random()*H,tx:W/2+(x-60)*k,ty:H/2+(y-60)*k,a:Math.random()*6.28,v:4+Math.random()*14});
+  const start=performance.now();
+  (function draw(now){
+    const t=now-start;
+    g.fillStyle='rgba(5,2,12,.35)';g.fillRect(0,0,W,H);
+    dots.forEach((d,i)=>{
+      if(t<2300){d.x+=(d.tx-d.x)*.07;d.y+=(d.ty-d.y)*.07}else{d.x+=Math.cos(d.a)*d.v;d.y+=Math.sin(d.a)*d.v}
+      g.fillStyle=i%3?'#3ef0ff':'#ff5ca8';g.fillRect(d.x,d.y,3,3);
+    });
+    if(t>1500&&t<2300){g.strokeStyle='#8b5cff';g.lineWidth=2;g.beginPath();g.arc(W/2,H/2,(t-1500)/800*k*85,0,6.28);g.stroke()}
+    if(t<2900)requestAnimationFrame(draw);else{c.style.opacity=0;setTimeout(()=>c.remove(),600)}
+  })(start);
+})();
 
-/* ---------- Scroll reveal & skill bars ---------- */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(!e.isIntersecting) return;
-    e.target.classList.add('show');
-    e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
-    if(e.target.matches('.skill')) e.target.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w + '%');
-    io.unobserve(e.target);
-  });
-}, { threshold: 0.2 });
-document.querySelectorAll('.fade').forEach(el => io.observe(el));
+// Visual effects
+const tick=()=>$('clock').textContent=new Date().toLocaleTimeString();tick();setInterval(tick,1000);
+const cv=$('rain'),x=cv.getContext('2d');let drops=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight;drops=Array.from({length:Math.ceil(cv.width/16)},()=>Math.random()*50|0)};
+size();addEventListener('resize',size);
+setInterval(()=>{x.fillStyle='rgba(11,6,22,.14)';x.fillRect(0,0,cv.width,cv.height);x.font='14px monospace';
+  drops.forEach((y,i)=>{x.fillStyle=i%3?'#8b5cff':'#3ef0ff';x.fillText('01{}<>/#$MA'[Math.random()*11|0],i*16,y*16);drops[i]=y*16>cv.height&&Math.random()>.96?0:y+1})},55);
 </script>
 </body>
 </html>
